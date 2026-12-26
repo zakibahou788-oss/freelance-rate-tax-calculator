@@ -3,184 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Freelance Rate & Tax Calculator Pro</title>
+<title>Freelance Rate & Tax Calculator</title>
 <style>
-:root{--primary:#4f46e5;--primary-dark:#4338ca;--secondary:#10b981;--bg:#f8fafc;--card:#ffffff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-body{background:var(--bg);color:var(--text);line-height:1.6;padding:16px}
-.container{max-width:1000px;margin:0 auto}
-header{text-align:center;margin-bottom:24px;padding:24px 16px;background:linear-gradient(135deg,var(--primary),#7c3aed);color:#fff;border-radius:16px;box-shadow:0 10px 25px -5px rgba(79,70,229,0.3)}
-header h1{font-size:1.7rem;margin-bottom:6px}
-header p{opacity:0.9;font-size:0.95rem}
-.tabs{display:flex;gap:8px;margin-bottom:20px;background:var(--card);padding:8px;border-radius:12px;border:1px solid var(--border)}
-.tab-btn{flex:1;padding:12px;border:none;background:transparent;border-radius:8px;font-weight:600;color:var(--muted);cursor:pointer;transition:0.2s;font-size:0.95rem}
-.tab-btn.active{background:var(--primary);color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:768px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);padding:20px;border-radius:16px;border:1px solid var(--border);box-shadow:0 4px 6px -1px rgba(0,0,0,0.05)}
-.card h2{font-size:1.15rem;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border);color:var(--primary-dark)}
-.form-group{margin-bottom:14px}
-label{display:block;font-size:0.88rem;font-weight:600;margin-bottom:5px;color:var(--text)}
-input,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;font-size:1rem;background:#fff}
-input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,0.1)}
-.result-box{background:#f1f5f9;padding:18px;border-radius:12px;margin-bottom:14px;border-left:5px solid var(--primary)}
-.result-box.highlight{background:#ecfdf5;border-left-color:var(--secondary)}
-.result-label{font-size:0.8rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
-.result-value{font-size:1.9rem;font-weight:800;color:var(--text);margin-top:4px}
-.breakdown{margin-top:18px}
-.breakdown-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--border);font-size:0.92rem}
-.bar-container{height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden;display:flex;margin:16px 0}
-.bar-net{background:var(--secondary);height:100%;transition:0.4s}
-.bar-tax{background:#ef4444;height:100%;transition:0.4s}
-.bar-exp{background:#f59e0b;height:100%;transition:0.4s}
-.legend{display:flex;gap:14px;font-size:0.8rem;color:var(--muted);flex-wrap:wrap}
-.legend span{display:flex;align-items:center;gap:6px}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.btn-print{width:100%;margin-top:18px;padding:13px;background:var(--text);color:#fff;border:none;border-radius:10px;font-weight:600;cursor:pointer;font-size:0.95rem}
-.btn-print:hover{background:#0f172a}
-.hidden{display:none}
-footer{text-align:center;margin-top:26px;font-size:0.82rem;color:var(--muted)}
+body{font-family:system-ui,sans-serif;background:#f1f5f9;color:#1e293b;padding:16px;margin:0}
+.box{max-width:600px;margin:0 auto;background:#fff;padding:24px;border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,0.08)}
+h1{color:#4f46e5;font-size:1.5rem;text-align:center;margin-bottom:6px}
+p.sub{text-align:center;color:#64748b;font-size:0.9rem;margin-bottom:20px}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:0.9rem}
+input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;box-sizing:border-box}
+.res{background:#ecfdf5;border-left:5px solid #10b981;padding:16px;border-radius:10px;margin-top:20px}
+.res h2{margin:0;color:#065f46;font-size:1.8rem}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #cbd5e1;font-size:0.95rem}
+button{width:100%;margin-top:16px;padding:12px;background:#4f46e5;color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="container">
-<header>
+<div class="box">
 <h1>💼 Freelance Rate & Tax Calculator</h1>
-<p>Calculate your ideal hourly rate, project pricing, and net take-home income</p>
-</header>
-<div class="tabs">
-<button class="tab-btn active" onclick="switchTab('hourly')">⏱️ Hourly & Tax Rate</button>
-<button class="tab-btn" onclick="switchTab('project')">📦 Project Quote Estimator</button>
-</div>
-<div id="tab-hourly" class="grid">
-<div class="card">
-<h2>1. Financial & Work Goals</h2>
-<div class="form-group">
+<p class="sub">Calculate your hourly rate, project price & net income</p>
 <label>Currency</label>
-<select id="currency" onchange="calculateAll()">
-<option value="$">USD ($)</option>
-<option value="€">EUR (€)</option>
-<option value="£">GBP (£)</option>
-<option value="AED ">AED (د.إ)</option>
-<option value="CAD $">CAD ($)</option>
-</select>
+<select id="c" onchange="calc()"><option value="$">USD ($)</option><option value="€">EUR (€)</option><option value="£">GBP (£)</option><option value="AED ">AED</option></select>
+<label>Target Annual Net Income</label>
+<input type="number" id="inc" value="60000" oninput="calc()">
+<label>Annual Business Expenses</label>
+<input type="number" id="exp" value="5000" oninput="calc()">
+<label>Tax Rate (%)</label>
+<input type="number" id="tax" value="20" oninput="calc()">
+<label>Billable Hours / Week</label>
+<input type="number" id="hrs" value="30" oninput="calc()">
+<label>Weeks Off / Year</label>
+<input type="number" id="off" value="4" oninput="calc()">
+<label>Project Estimated Hours (For Quote)</label>
+<input type="number" id="phrs" value="20" oninput="calc()">
+<div class="res">
+<small>RECOMMENDED HOURLY RATE</small>
+<h2 id="rHour">$0.00</h2>
+<div class="row"><span>Day Rate (8 hrs):</span><strong id="rDay">$0</strong></div>
+<div class="row"><span>Gross Annual Revenue:</span><strong id="rGross">$0</strong></div>
+<div class="row"><span>Annual Tax Reserve:</span><strong id="rTax">$0</strong></div>
+<div class="row"><span>Monthly Net Income:</span><strong id="rMon">$0</strong></div>
+<div class="row"><span>Project Quote (+15% buffer):</span><strong id="rProj">$0</strong></div>
 </div>
-<div class="form-group">
-<label>Target Annual Net Income (After Tax & Expenses)</label>
-<input type="number" id="targetIncome" value="60000" min="0" oninput="calculateAll()">
-</div>
-<div class="form-group">
-<label>Annual Business Expenses (Software, Gear, Marketing)</label>
-<input type="number" id="expenses" value="5000" min="0" oninput="calculateAll()">
-</div>
-<div class="form-group">
-<label>Estimated Tax Rate (%)</label>
-<input type="number" id="taxRate" value="20" min="0" max="80" oninput="calculateAll()">
-</div>
-<div class="form-group">
-<label>Billable Hours per Week</label>
-<input type="number" id="hoursPerWeek" value="30" min="1" max="80" oninput="calculateAll()">
-</div>
-<div class="form-group">
-<label>Weeks Off per Year (Vacation, Sick, Holidays)</label>
-<input type="number" id="weeksOff" value="4" min="0" max="50" oninput="calculateAll()">
-</div>
-</div>
-<div class="card">
-<h2>2. Your Recommended Rates</h2>
-<div class="result-box highlight">
-<div class="result-label">Minimum Hourly Rate</div>
-<div class="result-value" id="hourlyRate">$0.00</div>
-</div>
-<div class="result-box">
-<div class="result-label">Day Rate (8 Hours)</div>
-<div class="result-value" id="dayRate">$0.00</div>
-</div>
-<div class="bar-container">
-<div class="bar-net" id="barNet" style="width:70%"></div>
-<div class="bar-tax" id="barTax" style="width:20%"></div>
-<div class="bar-exp" id="barExp" style="width:10%"></div>
-</div>
-<div class="legend">
-<span><i class="dot" style="background:var(--secondary)"></i> Net Profit</span>
-<span><i class="dot" style="background:#ef4444"></i> Taxes</span>
-<span><i class="dot" style="background:#f59e0b"></i> Expenses</span>
-</div>
-<div class="breakdown">
-<div class="breakdown-item"><span>Required Gross Annual Revenue:</span><strong id="grossRevenue">$0</strong></div>
-<div class="breakdown-item"><span>Estimated Annual Tax Reserve:</span><strong id="taxAmount">$0</strong></div>
-<div class="breakdown-item"><span>Total Billable Hours / Year:</span><strong id="totalHours">0 hrs</strong></div>
-<div class="breakdown-item"><span>Monthly Net Take-Home:</span><strong id="monthlyNet">$0</strong></div>
-</div>
-<button class="btn-print" onclick="window.print()">🖨️ Export / Save as PDF</button>
-</div>
-</div>
-<div id="tab-project" class="grid hidden">
-<div class="card">
-<h2>Project Scope Details</h2>
-<div class="form-group">
-<label>Estimated Hours to Complete Project</label>
-<input type="number" id="projHours" value="25" min="1" oninput="calculateAll()">
-</div>
-<div class="form-group">
-<label>Scope Creep / Revision Buffer (%)</label>
-<input type="number" id="buffer" value="20" min="0" max="100" oninput="calculateAll()">
-</div>
-<div class="form-group">
-<label>Direct Project Costs (Plugins, Assets, Subcontractors)</label>
-<input type="number" id="projCosts" value="150" min="0" oninput="calculateAll()">
-</div>
-<div class="form-group">
-<label>Urgency / Rush Fee Multiplier</label>
-<select id="rushMultiplier" onchange="calculateAll()">
-<option value="1">Standard Timeline (1.0x)</option>
-<option value="1.25">Fast Turnaround (+25%)</option>
-<option value="1.5">Urgent / Weekend Rush (+50%)</option>
-</select>
-</div>
-</div>
-<div class="card">
-<h2>Client Project Quote</h2>
-<div class="result-box highlight">
-<div class="result-label">Recommended Project Price</div>
-<div class="result-value" id="projectPrice">$0.00</div>
-</div>
-<div class="breakdown">
-<div class="breakdown-item"><span>Base Labor (Using Your Hourly Rate):</span><strong id="projBase">$0</strong></div>
-<div class="breakdown-item"><span>Revision Buffer Added:</span><strong id="projBuffer">$0</strong></div>
-<div class="breakdown-item"><span>Direct Project Expenses:</span><strong id="projDirect">$0</strong></div>
-<div class="breakdown-item"><span>Estimated Net Profit After Tax:</span><strong id="projNet">$0</strong></div>
-</div>
-<button class="btn-print" onclick="window.print()">🖨️ Print Client Quote</button>
-</div>
-</div>
-<footer>Built for Global Freelancers • Instant Rate, Quote & Tax Planning Tool</footer>
+<button onclick="window.print()">🖨️ Export / Print PDF</button>
 </div>
 <script>
-let currentHourly=0;
-function switchTab(tab){
-document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-document.getElementById('tab-hourly').classList.add('hidden');
-document.getElementById('tab-project').classList.add('hidden');
-if(tab==='hourly'){document.querySelectorAll('.tab-btn')[0].classList.add('active');document.getElementById('tab-hourly').classList.remove('hidden')}
-else{document.querySelectorAll('.tab-btn')[1].classList.add('active');document.getElementById('tab-project').classList.remove('hidden')}
+function calc(){
+var s=document.getElementById('c').value;
+var inc=+document.getElementById('inc').value||0;
+var exp=+document.getElementById('exp').value||0;
+var tax=(+document.getElementById('tax').value||0)/100;
+var hrs=+document.getElementById('hrs').value||1;
+var off=+document.getElementById('off').value||0;
+var phrs=+document.getElementById('phrs').value||0;
+var wHrs=(52-off)*hrs;
+var taxable=tax<1?inc/(1-tax):inc;
+var gross=taxable+exp;
+var hr=wHrs>0?gross/wHrs:0;
+document.getElementById('rHour').innerText=s+hr.toFixed(2);
+document.getElementById('rDay').innerText=s+(hr*8).toFixed(2);
+document.getElementById('rGross').innerText=s+gross.toFixed(0);
+document.getElementById('rTax').innerText=s+(taxable-inc).toFixed(0);
+document.getElementById('rMon').innerText=s+(inc/12).toFixed(0);
+document.getElementById('rProj').innerText=s+(phrs*hr*1.15).toFixed(2);
 }
-function formatMoney(a,s){return s+a.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function calculateAll(){
-const sym=document.getElementById('currency').value;
-const netTarget=parseFloat(document.getElementById('targetIncome').value)||0;
-const expenses=parseFloat(document.getElementById('expenses').value)||0;
-const taxRate=Math.min(Math.max(parseFloat(document.getElementById('taxRate').value)||0,0),90)/100;
-const hoursWeek=parseFloat(document.getElementById('hoursPerWeek').value)||1;
-const weeksOff=Math.min(Math.max(parseFloat(document.getElementById('weeksOff').value)||0,0),51);
-const workingWeeks=52-weeksOff;
-const totalHours=workingWeeks*hoursWeek;
-const taxableNeeded=netTarget/(1-taxRate);
-const grossRevenue=taxableNeeded+expenses;
-const taxAmount=taxableNeeded-netTarget;
-currentHourly=totalHours>0?grossRevenue/totalHours:0;
-document.getElementById('hourlyRate').innerText=formatMoney(currentHourly,sym);
-document.getElementById('dayRate').innerText=formatMoney(currentHourly*8,sym);
-document.getElementById('grossRevenue').innerText=formatMoney(grossRevenue,sym);
-document.getElementById('taxAmount').innerText=formatMoney(taxAmount,sym);
-document.getElementById('totalHours').innerText=totalHours.toLocaleString()+' hrs';
+calc();
+</script>
+</body>
+</html>
